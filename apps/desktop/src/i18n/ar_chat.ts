@@ -33,6 +33,7 @@ export const arChat = {
     stopDictation: 'إيقاف الإملاء',
     transcribingDictation: 'جار تفريغ الإملاء',
     voiceControls: 'صوت',
+    sessionControls: 'عناصر تحكم الجلسة',
     voiceDictation: 'إملاء صوتي',
     lookupLoading: 'جار البحث...',
     lookupNoMatches: 'لا توجد نتائج',
@@ -194,6 +195,8 @@ export const arChat = {
     showStack: 'إظهار لوحة الحالة',
     agents: 'الوكلاء',
     background: count => `${count} في الخلفية`,
+    backgroundTask: 'مهمة في الخلفية',
+    subagent: 'وكيل فرعي',
     goalActive: 'الهدف نشط',
     goalBlocked: 'الهدف متعذر',
     goalDone: 'اكتمل الهدف',
@@ -338,6 +341,7 @@ export const arChat = {
       branchOffFrom: base => `فرع جديد من ${base}`,
       switchTo: branch => `التبديل إلى ${branch}`,
       switchFailed: branch => `تعذّر التبديل إلى ${branch}`,
+      branchInFolder: (branch, folder) => `${branch}، مسحوب في ${folder}`,
       worktrees: 'أشجار العمل'
     }
   },
@@ -396,6 +400,7 @@ export const arChat = {
     emptySlashCommand: 'أمر slash فارغ',
     slashCommandIgnoredTitle: 'لم يتم إرسال الأمر',
     slashCommandIgnoredBody: 'لا يمكن دمج أوامر slash مع المرفقات. أزل المرفق أو أرسل الأمر بشكل منفصل.',
+    steerAttachmentsIgnoredBody: 'لا يمكن للتوجيه أن يحمل مرفقات؛ استخدم /queue أو أرسله بعد انتهاء الدور.',
     desktopCommands: 'أوامر سطح المكتب',
     skillCommandsAvailable: count => `${count} أمر مهارة متاح`,
     warningLine: message => `تحذير: ${message}`,
