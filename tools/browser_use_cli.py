@@ -157,6 +157,8 @@ def _export_session_cdp(env: dict, get_session_info: Callable[[str], Any], cache
     """Export the CDP endpoint from ``get_session_info(cache_key)``; error string on failure / no CDP."""
     try:
         cdp = str((get_session_info(cache_key) or {}).get("cdp_url") or "")
+    except browser_connect.RealProfileSettingsUnreadable:
+        raise  # not a browser that failed to start: _route_exec stops the call
     except Exception as e:
         return fail_msg(e)
     if not cdp:
@@ -972,8 +974,11 @@ def _route_exec(env: dict, session: str, task_id: Optional[str], local: bool, lo
         _real_profile_fallback_choice.pop(route_key, None)
         _real_profile_fallback.pop(route_key, None)
         _real_profile_note_delivered.discard(route_key)
-    route_err = _route_backend(env, session, task_id, local, force_local_sidecar=local_sidecar,
-                               real_profile=route_key not in _real_profile_fallback)
+    try:
+        route_err = _route_backend(env, session, task_id, local, force_local_sidecar=local_sidecar,
+                                   real_profile=route_key not in _real_profile_fallback)
+    except browser_connect.RealProfileSettingsUnreadable as exc:  # changed while this call was being routed
+        route_err = f"The user's browser profile can't be used: {exc} Nothing was run."
     note = env.pop(_REAL_PROFILE_FALLBACK_SENTINEL, None)
     if note:
         _real_profile_fallback.setdefault(route_key, note)
